@@ -57,7 +57,7 @@ Member notifications use workspace membership and recipient preferences. An emai
 
 ## Claude plugin
 
-The Claude plugin in `plugins/claude` is version 0.3.1 and uses the `assets/claude-mark.png` icon. The two plugins share the same workspace roles, publisher and support URLs. Claude’s skill and MCP tools are described under **Claude tools and approvals**.
+The Claude plugin in `plugins/claude` is version 0.3.2 and uses the `assets/claude-mark.png` icon, packaged at the plugin root as `icon.png` and named `"icon": "./icon.png"` in `plugin.json`, the form the directory listing reads. The two plugins share the same workspace roles, publisher and support URLs. Claude’s skill and MCP tools are described under **Claude tools and approvals**.
 
 | ChatGPT | Claude |
 | --- | --- |

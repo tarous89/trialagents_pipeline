@@ -46,11 +46,13 @@ for host in ((args.host,) if args.host else ("chatgpt", "claude")):
             payload["plugin.json"] = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode()
     else:
         manifest = json.loads(payload[".claude-plugin/plugin.json"])
-        artwork = [manifest["icon"]]
+        # The directory reads icon as a ./ path from the plugin root.
+        assert manifest["icon"].startswith("./")
+        artwork = [manifest["icon"][2:]]
         server = json.loads(payload[".mcp.json"])["mcpServers"]["trialagents-pipeline"]
         assert server == {"type": "http", "url": "https://mcp.trialagents.com/pipeline/claude"}
         assert "skills/manage-pipeline/SKILL.md" in payload
-        assert payload[manifest["icon"]] == (ROOT / "assets" / "claude-mark.png").read_bytes()
+        assert payload[artwork[0]] == (ROOT / "assets" / "claude-mark.png").read_bytes()
         listing = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_bytes())
         assert listing["plugins"][0]["version"] == manifest["version"]
     for path in artwork:
